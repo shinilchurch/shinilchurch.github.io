@@ -129,7 +129,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
 .sample{font-size:14.5px;color:#93a89e;margin-top:8px}
 
 @media(max-width:860px){.hero-top,.sched,.about,.sermon,.news,.visit{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
-@media(max-width:600px){header{position:static}html{scroll-padding-top:8px}.menu{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.menu a{display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 4px;background:var(--sky);border-radius:12px;font-size:15.5px;line-height:1.25}.slist li{grid-template-columns:5.5em minmax(0,1fr)}.slist .p{grid-column:2;text-align:left}.times{margin-top:-32px}}
+@media(max-width:600px){header{position:static}html{scroll-padding-top:8px}.menu{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.menu a{display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 4px;background:var(--sky);border-radius:12px;font-size:15.5px;line-height:1.25}.slist li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "n p";row-gap:2px;padding:14px 0}.slist .t{grid-area:t;white-space:normal}.slist .n{grid-area:n}.slist .p{grid-area:p;text-align:right}.times{margin-top:-32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.sun{animation:none!important}}
 .sun{animation:rise 3s ease-out both}
 @keyframes rise{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
