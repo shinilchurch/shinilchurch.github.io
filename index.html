@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .big-btn{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;flex:none}
 .big-btn[aria-pressed=true]{background:var(--blue);color:#fff}
 html.big main,html.big footer{zoom:1.15}
-.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu{display:flex;flex-wrap:wrap;gap:4px}
 .menu a{flex:none;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:17px}
 .menu a:hover{background:var(--sky)}
 
@@ -133,10 +133,24 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
 .sample{font-size:14.5px;color:#93a89e;margin-top:8px}
 
 @media(max-width:860px){.hero-top,.sched,.about,.sermon,.news,.visit{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
-@media(max-width:600px){.menu{width:100%}.slist li{grid-template-columns:5.5em minmax(0,1fr)}.slist .p{grid-column:2;text-align:left}.times{margin-top:-32px}}
+@media(max-width:600px){header{position:static}html{scroll-padding-top:8px}.menu{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.menu a{display:grid;place-items:center;text-align:center;min-height:48px;padding:6px 4px;background:var(--sky);border-radius:12px;font-size:15.5px;line-height:1.25}.slist li{grid-template-columns:5.5em minmax(0,1fr)}.slist .p{grid-column:2;text-align:left}.times{margin-top:-32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.sun{animation:none!important}}
 .sun{animation:rise 3s ease-out both}
 @keyframes rise{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+
+
+/* 영역 구분: 아이콘 제목 + 영역 사이 구분선 */
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sec-head h2{margin:0}
+.sec-ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--blue);display:grid;place-items:center}
+.sec-ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme=dark] .sec-ic svg{stroke:#0f1a17}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sec-ic svg{stroke:#0f1a17}}
+.welcome .sec-ic{background:#fff}
+.welcome .sec-ic svg{stroke:#1f5c4d}
+main>section+section{border-top:6px solid var(--sky)}
+main>section.sermon-band,main>section#news,main>section.welcome{border-top-color:var(--bg)}
+@media(max-width:600px){.sec-ic{width:44px;height:44px;border-radius:14px}.sec-ic svg{width:24px;height:24px}}
 
 /* 공지 게시판 · 불러오기 */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
@@ -165,7 +179,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M9 5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 22V12l8-5 8 5v10z" fill="#1f5c4d"/><rect x="10" y="15" width="4" height="7" fill="#fff"/></svg><span id="logo-name">교회</span></a>
     <button class="big-btn" id="big" type="button" aria-pressed="false">글자 크게</button>
     <div class="menu">
-      <a href="#worship">예배 안내</a><a href="#welcome">처음 오신 분</a><a href="#about">교회 소개</a><a href="#sermon">설교</a><a href="#next">세대별 모임</a><a href="#news">교회 소식</a><a href="#visit">오시는 길</a>
+      <a href="#worship">예배 안내</a><a href="#welcome">처음 오신&nbsp;분</a><a href="#about">교회 소개</a><a href="#sermon">설교</a><a href="#next">세대별 모임</a><a href="#news">교회 소식</a><a href="#visit">오시는 길</a>
     </div>
   </nav>
 </header>
@@ -185,14 +199,14 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
 
   <section class="band" id="worship">
     <div class="wrap sched">
-      <div><h2>예배 안내</h2><p class="lead">누구나 함께 예배할 수 있습니다. 편한 시간에 오세요.</p></div>
+      <div><div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v5M9.5 4.5h5"/><path d="M4 21V11l8-5 8 5v10"/><path d="M10 21v-5h4v5"/></svg></span><h2>예배 안내</h2></div><p class="lead">누구나 함께 예배할 수 있습니다. 편한 시간에 오세요.</p></div>
       <div><ul class="slist" id="schedule"></ul><p class="note" id="schedule-note"></p></div>
     </div>
   </section>
 
   <section class="band welcome" id="welcome">
     <div class="wrap">
-      <h2>처음 오신 분을 환영합니다</h2>
+      <div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h2>처음 오신 분을 환영합니다</h2></div>
       <p class="lead" id="welcome-text"></p>
       <div class="steps" id="steps"></div>
       <a class="btn" id="welcome-btn" href="#visit">새가족 문의하기</a>
@@ -202,7 +216,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
   <section class="band" id="about">
     <div class="wrap about">
       <div>
-        <h2>교회 소개</h2>
+        <div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg></span><h2>교회 소개</h2></div>
         <p class="verse" id="verse"></p>
         <p class="lead" id="vision"></p>
         <div class="values" id="values"></div>
@@ -218,7 +232,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
         <span>유튜브에서 보기</span>
       </a>
       <div>
-        <h2>이번 주 설교</h2>
+        <div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><h2>이번 주 설교</h2></div>
         <h3 id="sermon-title"></h3>
         <p class="meta" id="sermon-meta"></p>
         <a class="btn line" id="channel-link" href="#" target="_blank" rel="noopener">설교 전체 보기</a>
@@ -229,7 +243,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
 
   <section class="band" id="next">
     <div class="wrap">
-      <h2>세대별 모임</h2>
+      <div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6"/><path d="M14 20c0-2.6 1.4-4.8 3-4.8s3 2.2 3 4.8"/></svg></span><h2>세대별 모임</h2></div>
       <p class="lead" id="next-text"></p>
       <div class="depts" id="depts"></div>
     </div>
@@ -238,7 +252,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
   <section class="band" id="news" style="background:var(--sky)">
     <div class="wrap news">
       <div>
-        <h2>교회 소식</h2>
+        <div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><h2>교회 소식</h2></div>
         <p class="lead">교회 일정과 공지사항입니다. 제목을 누르면 자세한 내용이 열립니다.</p>
         <div class="chips" id="chips" hidden></div>
       </div>
@@ -252,7 +266,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
   <section class="band" id="visit">
     <div class="wrap visit">
       <div>
-        <h2>오시는 길</h2>
+        <div class="sec-head"><span class="sec-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h2>오시는 길</h2></div>
         <div class="info" id="info"></div>
         <div class="links" id="maplinks"></div>
       </div>
@@ -284,7 +298,7 @@ footer b{color:#fff;font-family:"Gowun Batang",serif;font-size:20px}
    【이 부분】을 아래 따옴표 안에 붙여 넣으세요.
    비워 두면 예시 내용이 보입니다.
    ===================================================================== */
-const SHEET_ID = "1XsbF1znTO283hfT2WMef-lzP3uL1w2SQprFe03E7TZo";
+const SHEET_ID = "";
 
 /* ===== 여기부터 아래는 수정하지 마세요. 홈페이지 내용은 구글 시트에서 고칩니다. ===== */
 const SAMPLE = {
